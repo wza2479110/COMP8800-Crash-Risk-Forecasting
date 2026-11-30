@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="0617d311-5f5f-44cc-9ed3-45526dc87833" name="wza24@ROG-ALL-BUILT 2026-11-30 16:02:16" runUser="ROG-ALL-BUILT\wza24" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-30T16:02:16.1950846-07:00" queuing="2026-11-30T16:02:16.1950849-07:00" start="2026-11-30T16:02:14.7253048-07:00" finish="2026-11-30T16:02:16.2079220-07:00" />
+  <TestSettings name="default" id="3771ca0a-20e5-4eb4-873f-49c1ac0e4b80">
+    <Deployment runDeploymentRoot="wza24_ROG-ALL-BUILT_2026-11-30_16_02_16" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d83b141d-aa3f-4301-9b6e-4c62ab6d4967" testId="e9d50c60-5073-5360-6be0-85e4697d656e" testName="CrashMapApi_Project.Tests.RateEngineTests.U4_poisson_probabilities_are_sane" computerName="ROG-ALL-BUILT" duration="00:00:00.0008305" startTime="2026-11-30T16:02:16.1118036-07:00" endTime="2026-11-30T16:02:16.1118037-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d83b141d-aa3f-4301-9b6e-4c62ab6d4967" />
+    <UnitTestResult executionId="7389d50a-7da3-49c6-bfbc-a3b05d99ab13" testId="d9954770-e122-6996-c279-229e0c8cdbac" testName="CrashMapApi_Project.Tests.HoldoutEvaluatorTests.E1_mae_and_rmse_are_computed_for_all_four_models_on_november_holdout" computerName="ROG-ALL-BUILT" duration="00:00:00.0485679" startTime="2026-11-30T16:02:16.1122271-07:00" endTime="2026-11-30T16:02:16.1122272-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7389d50a-7da3-49c6-bfbc-a3b05d99ab13" />
+    <UnitTestResult executionId="4cb1b023-158c-416c-ab64-d7cf2713f2cd" testId="155f5306-aaa7-8e03-0174-a6aed33193bd" testName="CrashMapApi_Project.Tests.LocationNormalizerTests.U5_swapped_street_order_and_spacing_map_to_one_name" computerName="ROG-ALL-BUILT" duration="00:00:00.0001403" startTime="2026-11-30T16:02:16.1117804-07:00" endTime="2026-11-30T16:02:16.1117805-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4cb1b023-158c-416c-ab64-d7cf2713f2cd" />
+    <UnitTestResult executionId="98f81c88-5513-4dc2-a473-040cc2a01182" testId="f69e5057-1922-91be-d7b7-cdcf24df0c7f" testName="CrashMapApi_Project.Tests.RateEngineTests.U2_B1_rank_equals_rank_of_C_when_D_is_shared_but_M1_November_differs" computerName="ROG-ALL-BUILT" duration="00:00:00.0074816" startTime="2026-11-30T16:02:16.1177616-07:00" endTime="2026-11-30T16:02:16.1177619-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="98f81c88-5513-4dc2-a473-040cc2a01182" />
+    <UnitTestResult executionId="df61b5aa-93e9-4e47-ae29-9f498f16ef84" testId="3875d03c-4b49-61fc-91ba-e1c6602aa1f5" testName="CrashMapApi_Project.Tests.RateEngineTests.U1_B1_uses_full_calendar_denominator_including_zero_crash_months" computerName="ROG-ALL-BUILT" duration="00:00:00.0454346" startTime="2026-11-30T16:02:16.1096345-07:00" endTime="2026-11-30T16:02:16.1096461-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="df61b5aa-93e9-4e47-ae29-9f498f16ef84" />
+    <UnitTestResult executionId="10d886a5-517a-4c0e-a72e-a91f8fac78b7" testId="78cc3b18-5963-197f-f8b6-5e777e491426" testName="CrashMapApi_Project.Tests.RateEngineTests.U3_M2_weights_reorder_rising_vs_declining_sites_relative_to_B1" computerName="ROG-ALL-BUILT" duration="00:00:00.0002988" startTime="2026-11-30T16:02:16.1181069-07:00" endTime="2026-11-30T16:02:16.1181069-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="10d886a5-517a-4c0e-a72e-a91f8fac78b7" />
+    <UnitTestResult executionId="184d6c0d-fbcd-4d32-817d-9f44e8aa14de" testId="f87458d5-be99-86d8-3821-b83b5b77ccec" testName="CrashMapApi_Project.Tests.LocationNormalizerTests.Nearby_coordinates_snap_to_the_same_site_key" computerName="ROG-ALL-BUILT" duration="00:00:00.0453909" startTime="2026-11-30T16:02:16.1110269-07:00" endTime="2026-11-30T16:02:16.1110269-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="184d6c0d-fbcd-4d32-817d-9f44e8aa14de" />
+    <UnitTestResult executionId="fd057528-40c6-4eef-ac39-f9a4ce084bcd" testId="21f79872-f1ef-7f0f-e3c9-179339f4c27f" testName="CrashMapApi_Project.Tests.RateEngineTests.B2_uses_last_training_year_same_month_only" computerName="ROG-ALL-BUILT" duration="00:00:00.0000507" startTime="2026-11-30T16:02:16.1181894-07:00" endTime="2026-11-30T16:02:16.1181894-07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fd057528-40c6-4eef-ac39-f9a4ce084bcd" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="CrashMapApi_Project.Tests.RateEngineTests.B2_uses_last_training_year_same_month_only" storage="f:\study\data warehousing\personal_project_geo-special database implementation\crashmapapi_project.tests\bin\debug\net8.0\crashmapapi_project.tests.dll" id="21f79872-f1ef-7f0f-e3c9-179339f4c27f">
+      <Execution id="fd057528-40c6-4eef-ac39-f9a4ce084bcd" />
+      <TestMethod codeBase="F:\Study\Data Warehousing\Personal_Project_Geo-Special Database Implementation\CrashMapApi_Project.Tests\bin\Debug\net8.0\CrashMapApi_Project.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CrashMapApi_Project.Tests.RateEngineTests" name="B2_uses_last_training_year_same_month_only" />
+    </UnitTest>
+    <UnitTest name="CrashMapApi_Project.Tests.LocationNormalizerTests.U5_swapped_street_order_and_spacing_map_to_one_name" storage="f:\study\data warehousing\personal_project_geo-special database implementation\crashmapapi_project.tests\bin\debug\net8.0\crashmapapi_project.tests.dll" id="155f5306-aaa7-8e03-0174-a6aed33193bd">
+      <Execution id="4cb1b023-158c-416c-ab64-d7cf2713f2cd" />
+      <TestMethod codeBase="F:\Study\Data Warehousing\Personal_Project_Geo-Special Database Implementation\CrashMapApi_Project.Tests\bin\Debug\net8.0\CrashMapApi_Project.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CrashMapApi_Project.Tests.LocationNormalizerTests" name="U5_swapped_street_order_and_spacing_map_to_one_name" />
+    </UnitTest>
+    <UnitTest name="CrashMapApi_Project.Tests.LocationNormalizerTests.Nearby_coordinates_snap_to_the_same_site_key" storage="f:\study\data warehousing\personal_project_geo-special database implementation\crashmapapi_project.tests\bin\debug\net8.0\crashmapapi_project.tests.dll" id="f87458d5-be99-86d8-3821-b83b5b77ccec">
+      <Execution id="184d6c0d-fbcd-4d32-817d-9f44e8aa14de" />
+      <TestMethod codeBase="F:\Study\Data Warehousing\Personal_Project_Geo-Special Database Implementation\CrashMapApi_Project.Tests\bin\Debug\net8.0\CrashMapApi_Project.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CrashMapApi_Project.Tests.LocationNormalizerTests" name="Nearby_coordinates_snap_to_the_same_site_key" />
+    </UnitTest>
+    <UnitTest name="CrashMapApi_Project.Tests.RateEngineTests.U1_B1_uses_full_calendar_denominator_including_zero_crash_months" storage="f:\study\data warehousing\personal_project_geo-special database implementation\crashmapapi_project.tests\bin\debug\net8.0\crashmapapi_project.tests.dll" id="3875d03c-4b49-61fc-91ba-e1c6602aa1f5">
+      <Execution id="df61b5aa-93e9-4e47-ae29-9f498f16ef84" />
+      <TestMethod codeBase="F:\Study\Data Warehousing\Personal_Project_Geo-Special Database Implementation\CrashMapApi_Project.Tests\bin\Debug\net8.0\CrashMapApi_Project.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CrashMapApi_Project.Tests.RateEngineTests" name="U1_B1_uses_full_calendar_denominator_including_zero_crash_months" />
+    </UnitTest>
+    <UnitTest name="CrashMapApi_Project.Tests.HoldoutEvaluatorTests.E1_mae_and_rmse_are_computed_for_all_four_models_on_november_holdout" storage="f:\study\data warehousing\personal_project_geo-special database implementation\crashmapapi_project.tests\bin\debug\net8.0\crashmapapi_project.tests.dll" id="d9954770-e122-6996-c279-229e0c8cdbac">
+      <Execution id="7389d50a-7da3-49c6-bfbc-a3b05d99ab13" />
+      <TestMethod codeBase="F:\Study\Data Warehousing\Personal_Project_Geo-Special Database Implementation\CrashMapApi_Project.Tests\bin\Debug\net8.0\CrashMapApi_Project.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CrashMapApi_Project.Tests.HoldoutEvaluatorTests" name="E1_mae_and_rmse_are_computed_for_all_four_models_on_november_holdout" />
+    </UnitTest>
+    <UnitTest name="CrashMapApi_Project.Tests.RateEngineTests.U4_poisson_probabilities_are_sane" storage="f:\study\data warehousing\personal_project_geo-special database implementation\crashmapapi_project.tests\bin\debug\net8.0\crashmapapi_project.tests.dll" id="e9d50c60-5073-5360-6be0-85e4697d656e">
+      <Execution id="d83b141d-aa3f-4301-9b6e-4c62ab6d4967" />
+      <TestMethod codeBase="F:\Study\Data Warehousing\Personal_Project_Geo-Special Database Implementation\CrashMapApi_Project.Tests\bin\Debug\net8.0\CrashMapApi_Project.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CrashMapApi_Project.Tests.RateEngineTests" name="U4_poisson_probabilities_are_sane" />
+    </UnitTest>
+    <UnitTest name="CrashMapApi_Project.Tests.RateEngineTests.U3_M2_weights_reorder_rising_vs_declining_sites_relative_to_B1" storage="f:\study\data warehousing\personal_project_geo-special database implementation\crashmapapi_project.tests\bin\debug\net8.0\crashmapapi_project.tests.dll" id="78cc3b18-5963-197f-f8b6-5e777e491426">
+      <Execution id="10d886a5-517a-4c0e-a72e-a91f8fac78b7" />
+      <TestMethod codeBase="F:\Study\Data Warehousing\Personal_Project_Geo-Special Database Implementation\CrashMapApi_Project.Tests\bin\Debug\net8.0\CrashMapApi_Project.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CrashMapApi_Project.Tests.RateEngineTests" name="U3_M2_weights_reorder_rising_vs_declining_sites_relative_to_B1" />
+    </UnitTest>
+    <UnitTest name="CrashMapApi_Project.Tests.RateEngineTests.U2_B1_rank_equals_rank_of_C_when_D_is_shared_but_M1_November_differs" storage="f:\study\data warehousing\personal_project_geo-special database implementation\crashmapapi_project.tests\bin\debug\net8.0\crashmapapi_project.tests.dll" id="f69e5057-1922-91be-d7b7-cdcf24df0c7f">
+      <Execution id="98f81c88-5513-4dc2-a473-040cc2a01182" />
+      <TestMethod codeBase="F:\Study\Data Warehousing\Personal_Project_Geo-Special Database Implementation\CrashMapApi_Project.Tests\bin\Debug\net8.0\CrashMapApi_Project.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="CrashMapApi_Project.Tests.RateEngineTests" name="U2_B1_rank_equals_rank_of_C_when_D_is_shared_but_M1_November_differs" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="e9d50c60-5073-5360-6be0-85e4697d656e" executionId="d83b141d-aa3f-4301-9b6e-4c62ab6d4967" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d9954770-e122-6996-c279-229e0c8cdbac" executionId="7389d50a-7da3-49c6-bfbc-a3b05d99ab13" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="155f5306-aaa7-8e03-0174-a6aed33193bd" executionId="4cb1b023-158c-416c-ab64-d7cf2713f2cd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f69e5057-1922-91be-d7b7-cdcf24df0c7f" executionId="98f81c88-5513-4dc2-a473-040cc2a01182" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3875d03c-4b49-61fc-91ba-e1c6602aa1f5" executionId="df61b5aa-93e9-4e47-ae29-9f498f16ef84" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="78cc3b18-5963-197f-f8b6-5e777e491426" executionId="10d886a5-517a-4c0e-a72e-a91f8fac78b7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f87458d5-be99-86d8-3821-b83b5b77ccec" executionId="184d6c0d-fbcd-4d32-817d-9f44e8aa14de" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="21f79872-f1ef-7f0f-e3c9-179339f4c27f" executionId="fd057528-40c6-4eef-ac39-f9a4ce084bcd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="列表中未列出的结果" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="所有已加载的结果" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="8" executed="8" passed="8" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.20)&#xD;
+[xUnit.net 00:00:00.13]   Discovering: CrashMapApi_Project.Tests&#xD;
+[xUnit.net 00:00:00.18]   Discovered:  CrashMapApi_Project.Tests&#xD;
+[xUnit.net 00:00:00.18]   Starting:    CrashMapApi_Project.Tests&#xD;
+[xUnit.net 00:00:00.26]   Finished:    CrashMapApi_Project.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,161 @@
+﻿@model IEnumerable<object>
+
+@{
+    ViewData["Title"] = "Crash Map";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var json = System.Text.Json.JsonSerializer.Serialize(Model);
+    var selectedYear = ViewBag.SelectedYear as string ?? "all";
+    var selectedMonth = ViewBag.SelectedMonth as string ?? "all";
+    var selectedType = ViewBag.SelectedType as string ?? "all";
+    var selectedLocation = ViewBag.SelectedLocation as string ?? "";
+    var locations = ViewBag.Locations as List<string> ?? new List<string>();
+}
+
+<h2>Crash Map</h2>
+<div id="map" style="height: 600px;"></div>
+
+
+<!-- Import Leaflet CSS for base map styling -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
+
+<!-- Import MarkerCluster CSS for clustering style -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+
+<script>
+    var map = L.map('map').setView([49.25, -123.1], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    const collisions = @Html.Raw(json);
+    const markers = L.markerClusterGroup();
+
+    collisions.forEach(c => {
+        if (c.latitude && c.longitude) {
+            const marker = L.circleMarker([c.latitude, c.longitude], {
+                radius: 4 + Math.log(c.count || 1),
+                color: 'red',
+                fillOpacity: 0.6
+            }).bindPopup(`<b>${c.location}</b><br/>${c.crashType} (${c.year})`);
+            markers.addLayer(marker);
+        }
+    });
+
+    map.addLayer(markers);
+</script>
+
+<form method="get" action="/Collisions/Map">
+    <label>
+        Year:
+        <select name="year">
+            @if (selectedYear == "all")
+            {
+                <option value="all" selected>All</option>
+            }
+            else
+            {
+                <option value="all">All</option>
+            }
+
+            @for (int y = 2020; y <= 2024; y++)
+            {
+                if (selectedYear == y.ToString())
+                {
+                    <option value="@y" selected>@y</option>
+                }
+                else
+                {
+                    <option value="@y">@y</option>
+                }
+            }
+        </select>
+    </label>
+
+    <label>
+        Month:
+        <select name="month">
+            @if (selectedMonth == "all")
+            {
+                <option value="all" selected>All</option>
+            }
+            else
+            {
+                <option value="all">All</option>
+            }
+
+            @foreach (var m in System.Globalization.DateTimeFormatInfo.InvariantInfo.MonthNames.Where(m => !string.IsNullOrWhiteSpace(m)))
+            {
+                if (selectedMonth == m)
+                {
+                    <option value="@m" selected>@m</option>
+                }
+                else
+                {
+                    <option value="@m">@m</option>
+                }
+            }
+        </select>
+    </label>
+
+    <label>
+        Crash Type:
+        <select name="type">
+            @if (selectedType == "all")
+            {
+                <option value="all" selected>All</option>
+            }
+            else
+            {
+                <option value="all">All</option>
+            }
+
+            @if (selectedType == "Property Damage Only")
+            {
+                <option value="Property Damage Only" selected>Property Damage Only</option>
+            }
+            else
+            {
+                <option value="Property Damage Only">Property Damage Only</option>
+            }
+
+            @if (selectedType == "Casualty")
+            {
+                <option value="Casualty" selected>Casualty</option>
+            }
+            else
+            {
+                <option value="Casualty">Casualty</option>
+            }
+        </select>
+    </label>
+
+    <label>
+        Location:
+        <select name="location">
+            @if (string.IsNullOrEmpty(selectedLocation))
+            {
+                <option value="" selected>All</option>
+            }
+            else
+            {
+                <option value="">All</option>
+            }
+
+            @foreach (var loc in locations)
+            {
+                if (selectedLocation == loc)
+                {
+                    <option value="@loc" selected>@loc</option>
+                }
+                else
+                {
+                    <option value="@loc">@loc</option>
+                }
+            }
+        </select>
+    </label>
+    <button type="submit">Filter</button>
+</form>

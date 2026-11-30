@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Extension Proposal - GeoSpatial Database Implementation</title>
+    <style>
+        @page {
+            size: letter;
+            margin: 1in;
+        }
+        
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 8.5in;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 30px;
+            page-break-after: avoid;
+        }
+        
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+            margin-top: 25px;
+            page-break-after: avoid;
+        }
+        
+        h3 {
+            color: #555;
+            margin-top: 20px;
+            page-break-after: avoid;
+        }
+        
+        h4 {
+            color: #666;
+            margin-top: 15px;
+            page-break-after: avoid;
+        }
+        
+        p {
+            text-align: justify;
+            margin: 10px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            page-break-inside: avoid;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background-color: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            overflow-x: auto;
+            page-break-inside: avoid;
+        }
+        
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        
+        ul, ol {
+            margin: 10px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 5px 0;
+        }
+        
+        .header-info {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .header-info p {
+            margin: 5px 0;
+            text-align: center;
+        }
+        
+        .executive-summary {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .status-feasible {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .status-partial {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .status-not-feasible {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .checklist li:before {
+            content: "☐ ";
+            margin-right: 5px;
+        }
+        
+        .architecture-diagram {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+        }
+        
+        .formula {
+            text-align: center;
+            margin: 15px 0;
+            padding: 10px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+            }
+            
+            h1, h2, h3 {
+                page-break-after: avoid;
+            }
+            
+            table, pre {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-info">
+        <h1>Project Extension Proposal</h1>
+        <h2>GeoSpatial Database Implementation - Crash Probability Analysis</h2>
+        <p><strong>Course:</strong> COMP-8071 Personal Project</p>
+        <p><strong>Project:</strong> GeoSpatial Database Implementation</p>
+        <p><strong>Date:</strong> December 2024</p>
+        <p><strong>Student:</strong> [Your Name]</p>
+    </div>
+
+    <div class="executive-summary">
+        <h2>Executive Summary</h2>
+        <p>This proposal outlines the extension plan for the existing GeoSpatial Database Implementation project. The current system provides basic crash data visualization and management capabilities. This extension will add advanced statistical analysis features, specifically:</p>
+        <ol>
+            <li><strong>Conditional Probability Analysis</strong> for crash occurrence at specific locations in Vancouver</li>
+            <li><strong>Poisson Distribution Modeling</strong> for predicting crash likelihood over future time periods</li>
+        </ol>
+        <p>The proposed enhancements will transform the system from a data visualization tool into a predictive analytics platform, providing valuable insights for traffic safety analysis.</p>
+    </div>
+
+    <h1>1. Current System Analysis</h1>
+
+    <h2>1.1 Existing System Overview</h2>
+    <p>The current implementation is an ASP.NET Core MVC web application that provides:</p>
+    <ul>
+        <li><strong>Geospatial Data Storage</strong>: PostgreSQL with PostGIS extension for spatial data management</li>
+        <li><strong>Data Visualization</strong>: Interactive map interface using Leaflet.js</li>
+        <li><strong>Basic Filtering</strong>: Filter crashes by year, month, crash type, and location</li>
+        <li><strong>CRUD Operations</strong>: Create, read, update, and delete crash records</li>
+        <li><strong>Spatial Queries</strong>: Geographic boundary box queries for area-based analysis</li>
+    </ul>
+
+    <h2>1.2 Current Data Schema</h2>
+    <p>The system manages crash data with the following attributes:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>Id</code></td>
+                <td>int</td>
+                <td>Primary key</td>
+            </tr>
+            <tr>
+                <td><code>Latitude</code></td>
+                <td>double</td>
+                <td>Geographic latitude</td>
+            </tr>
+            <tr>
+                <td><code>Longitude</code></td>
+                <td>double</td>
+                <td>Geographic longitude</td>
+            </tr>
+            <tr>
+                <td><code>Location</code></td>
+                <td>string</td>
+                <td>Location description (e.g., "E KENT AVE N & KINROSS ST")</td>
+            </tr>
+            <tr>
+                <td><code>Municipality</code></td>
+                <td>string</td>
+                <td>City/region (e.g., "VANCOUVER")</td>
+            </tr>
+            <tr>
+                <td><code>CrashType</code></td>
+                <td>string</td>
+                <td>Type of crash ("Property Damage Only" / "Casualty")</td>
+            </tr>
+            <tr>
+                <td><code>Month</code></td>
+                <td>string</td>
+                <td>Month of occurrence</td>
+            </tr>
+            <tr>
+                <td><code>Year</code></td>
+                <td>int</td>
+                <td>Year of occurrence</td>
+            </tr>
+            <tr>
+                <td><code>CrashCount</code></td>
+                <td>int</td>
+                <td>Number of crashes at this location</td>
+            </tr>
+            <tr>
+                <td><code>Geom</code></td>
+                <td>Geography</td>
+                <td>PostGIS geography point</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>1.3 Data Volume and Coverage</h2>
+    <ul>
+        <li><strong>Total Records</strong>: Approximately 74,000+ crash records</li>
+        <li><strong>Geographic Coverage</strong>: Lower Mainland, British Columbia (primarily Vancouver)</li>
+        <li><strong>Temporal Coverage</strong>: Data spanning multiple years (at least 2021+)</li>
+        <li><strong>Data Quality</strong>: Structured CSV format with consistent field values</li>
+    </ul>
+
+    <h2>1.4 Current Limitations</h2>
+    <p>While the system provides excellent visualization capabilities, it lacks:</p>
+    <ul>
+        <li>Statistical analysis and probability calculations</li>
+        <li>Predictive modeling capabilities</li>
+        <li>Advanced conditional probability analysis</li>
+        <li>Time-series forecasting</li>
+    </ul>
+
+    <h1>2. Proposed Extensions</h1>
+
+    <h2>2.1 Extension 1: Conditional Probability Analysis</h2>
+
+    <h3>2.1.1 Objective</h3>
+    <p>Calculate the probability of crash occurrence at specified locations in Vancouver based on various conditional factors. This will enable users to:</p>
+    <ul>
+        <li>Identify high-risk locations</li>
+        <li>Understand risk factors contributing to crashes</li>
+        <li>Make data-driven decisions for traffic safety improvements</li>
+    </ul>
+
+    <h3>2.1.2 Proposed Features</h3>
+    <p><strong>A. Location-Based Probability</strong></p>
+    <div class="formula">P(Crash | Location) = Historical crashes at location / Total observation days</div>
+
+    <p><strong>B. Conditional Probabilities</strong></p>
+    <ul>
+        <li><strong>Month-based</strong>: <code>P(Crash | Location, Month)</code></li>
+        <li><strong>Crash Type-based</strong>: <code>P(CrashType | Location)</code></li>
+        <li><strong>Combined Conditions</strong>: <code>P(Crash | Location, Month, CrashType)</code></li>
+    </ul>
+
+    <p><strong>C. Intersection Analysis</strong></p>
+    <ul>
+        <li>Parse <code>Location</code> field to identify intersections</li>
+        <li>Classify intersection types (2-way, 3-way, 4-way) based on street patterns</li>
+        <li>Calculate intersection-specific crash probabilities</li>
+    </ul>
+
+    <h3>2.1.3 Data Availability Assessment</h3>
+    <p><strong>Available Data:</strong></p>
+    <ul>
+        <li>✅ Geographic coordinates (Latitude, Longitude)</li>
+        <li>✅ Location descriptions</li>
+        <li>✅ Month of occurrence</li>
+        <li>✅ Crash type classification</li>
+        <li>✅ Year of occurrence</li>
+    </ul>
+
+    <p><strong>Missing Data (Not Critical for Initial Implementation):</strong></p>
+    <ul>
+        <li>⚠️ Time of day (hour-level granularity)</li>
+        <li>⚠️ Day of week</li>
+        <li>⚠️ Road type classification (parking lot, single-lane, multi-lane)</li>
+        <li>⚠️ Stop sign type (stop, 3-way stop, 4-way stop)</li>
+        <li>⚠️ Traffic volume indicators</li>
+    </ul>
+
+    <p><strong>Feasibility Assessment:</strong></p>
+    <p><span class="status-badge status-partial">Partially Feasible</span> - While some ideal data fields are missing, we can implement a robust probability analysis system using available data. The system can be enhanced later if additional data becomes available.</p>
+
+    <h3>2.1.4 Implementation Approach</h3>
+    <ol>
+        <li><strong>Spatial Query Optimization</strong>
+            <ul>
+                <li>Use PostGIS spatial functions (<code>ST_DWithin</code>, <code>ST_Buffer</code>) for efficient location-based queries</li>
+                <li>Implement radius-based probability calculations</li>
+                <li>Create spatial indexes for performance</li>
+            </ul>
+        </li>
+        <li><strong>Probability Calculation Engine</strong>
+            <ul>
+                <li>Develop a <code>ProbabilityCalculator</code> service class</li>
+                <li>Implement conditional probability formulas</li>
+                <li>Cache frequently accessed calculations</li>
+            </ul>
+        </li>
+        <li><strong>Location Parsing Module</strong>
+            <ul>
+                <li>Extract intersection information from <code>Location</code> field</li>
+                <li>Identify road patterns and intersection types</li>
+                <li>Normalize location names for consistent analysis</li>
+            </ul>
+        </li>
+        <li><strong>API Endpoints</strong>
+            <pre><code>GET /api/probability/location?lat={lat}&lon={lon}&radius={radius}
+GET /api/probability/conditional?location={loc}&month={month}&type={type}
+GET /api/probability/intersection?location={loc}</code></pre>
+        </li>
+    </ol>
+
+    <h2>2.2 Extension 2: Poisson Distribution Prediction</h2>
+
+    <h3>2.2.1 Objective</h3>
+    <p>Implement Poisson distribution modeling to predict the likelihood of crash occurrences over future time periods (e.g., next 10 days). This will provide:</p>
+    <ul>
+        <li>Statistical forecasting capabilities</li>
+        <li>Risk assessment for planning purposes</li>
+        <li>Data-driven insights for traffic management</li>
+    </ul>
+
+    <h3>2.2.2 Mathematical Foundation</h3>
+    <p><strong>Poisson Distribution Formula:</strong></p>
+    <div class="formula">P(X = k) = (λ^k × e^(-λ)) / k!</div>
+    <p>Where:</p>
+    <ul>
+        <li><code>λ</code> (lambda) = Mean rate of accidents per unit time</li>
+        <li><code>k</code> = Number of accidents to predict</li>
+        <li><code>e</code> = Euler's number (≈ 2.71828)</li>
+    </ul>
+
+    <p><strong>Lambda Calculation:</strong></p>
+    <div class="formula">λ = Total accidents / Total observation days</div>
+
+    <p><strong>Adjusted Lambda for Time Period:</strong></p>
+    <div class="formula">λ_adjusted = λ × number_of_days</div>
+
+    <h3>2.2.3 Proposed Features</h3>
+    <p><strong>A. Global Lambda Calculation</strong></p>
+    <ul>
+        <li>Calculate overall average crash rate per day</li>
+        <li>Consider entire dataset or filtered subsets</li>
+    </ul>
+
+    <p><strong>B. Location-Specific Lambda</strong></p>
+    <ul>
+        <li>Calculate crash rate for specific geographic areas</li>
+        <li>Support radius-based area definitions</li>
+        <li>Enable location-specific predictions</li>
+    </ul>
+
+    <p><strong>C. Probability Predictions</strong></p>
+    <ul>
+        <li>Probability of exactly <code>k</code> crashes in next N days</li>
+        <li>Probability of at least one crash in next N days</li>
+        <li>Probability distribution for range of crash counts</li>
+    </ul>
+
+    <p><strong>D. Conditional Poisson Models</strong></p>
+    <ul>
+        <li>Month-specific lambda values</li>
+        <li>Crash type-specific lambda values</li>
+        <li>Combined conditional models</li>
+    </ul>
+
+    <h3>2.2.4 Data Availability Assessment</h3>
+    <p><strong>Available Data:</strong></p>
+    <ul>
+        <li>✅ Sufficient historical data (74,000+ records)</li>
+        <li>✅ Temporal information (Year, Month)</li>
+        <li>✅ Geographic coordinates</li>
+        <li>✅ Crash counts</li>
+    </ul>
+
+    <p><strong>Feasibility Assessment:</strong></p>
+    <p><span class="status-badge status-feasible">Highly Feasible</span> - All required data is available. Poisson distribution is a well-established statistical model that can be directly implemented with existing data.</p>
+
+    <h3>2.2.5 Implementation Approach</h3>
+    <ol>
+        <li><strong>Lambda Calculation Service</strong>
+            <ul>
+                <li><code>PoissonPredictor</code> class for all Poisson-related calculations</li>
+                <li>Methods for global and location-specific lambda</li>
+                <li>Support for conditional lambda (by month, type, etc.)</li>
+            </ul>
+        </li>
+        <li><strong>Probability Calculation Engine</strong>
+            <ul>
+                <li>Implement Poisson probability formula</li>
+                <li>Factorial calculation for large values</li>
+                <li>Cumulative probability calculations</li>
+            </ul>
+        </li>
+        <li><strong>Prediction API</strong>
+            <pre><code>GET /api/poisson/lambda?lat={lat}&lon={lon}&radius={radius}
+GET /api/poisson/predict?lambda={lambda}&days={days}&k={k}
+GET /api/poisson/distribution?lambda={lambda}&days={days}</code></pre>
+        </li>
+        <li><strong>Visualization Components</strong>
+            <ul>
+                <li>Probability distribution charts</li>
+                <li>Interactive parameter adjustment</li>
+                <li>Comparison views for different locations</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h1>3. Technical Implementation Plan</h1>
+
+    <h2>3.1 Architecture Design</h2>
+    <div class="architecture-diagram">
+        <pre>
+┌─────────────────────────────────────────────────────────┐
+│                    Presentation Layer                   │
+│  (MVC Views + JavaScript/Leaflet.js + Chart.js)        │
+└─────────────────────────────────────────────────────────┘
+                            ↓
+┌─────────────────────────────────────────────────────────┐
+│                    Controller Layer                      │
+│  (CollisionsController + ProbabilityController +         │
+│   PoissonController)                                     │
+└─────────────────────────────────────────────────────────┘
+                            ↓
+┌─────────────────────────────────────────────────────────┐
+│                    Service Layer                          │
+│  (ProbabilityCalculator + PoissonPredictor +             │
+│   LocationParser)                                        │
+└─────────────────────────────────────────────────────────┘
+                            ↓
+┌─────────────────────────────────────────────────────────┐
+│                    Data Access Layer                      │
+│  (Entity Framework Core + PostGIS)                       │
+└─────────────────────────────────────────────────────────┘
+                            ↓
+┌─────────────────────────────────────────────────────────┐
+│                    Database Layer                          │
+│  (PostgreSQL + PostGIS Extension)                        │
+└─────────────────────────────────────────────────────────┘
+        </pre>
+    </div>
+
+    <h2>3.2 New Components</h2>
+    <h3>3.2.1 Service Classes</h3>
+    <p><strong>ProbabilityCalculator.cs</strong></p>
+    <pre><code>public class ProbabilityCalculator
+{
+    // Calculate location-based probability
+    public double CalculateLocationProbability(
+        double lat, double lon, double radius, 
+        string month = null, string crashType = null);
+    
+    // Calculate conditional probability
+    public double CalculateConditionalProbability(
+        Dictionary&lt;string, string&gt; conditions);
+    
+    // Parse intersection information
+    public IntersectionInfo ParseIntersection(string location);
+}</code></pre>
+
+    <p><strong>PoissonPredictor.cs</strong></p>
+    <pre><code>public class PoissonPredictor
+{
+    // Calculate lambda (mean rate)
+    public double CalculateLambda(double? lat = null, 
+        double? lon = null, double radius = 0.001);
+    
+    // Calculate Poisson probability
+    public double PoissonProbability(double lambda, int k, int days);
+    
+    // Predict distribution for next N days
+    public Dictionary&lt;int, double&gt; PredictDistribution(
+        double lambda, int days);
+    
+    // Calculate cumulative probability
+    public double CumulativeProbability(double lambda, 
+        int minK, int days);
+}</code></pre>
+
+    <h2>3.3 Database Enhancements</h2>
+    <p><strong>Spatial Index Optimization:</strong></p>
+    <pre><code>CREATE INDEX IF NOT EXISTS idx_collisions_geom 
+ON collisions USING GIST (geom);
+
+CREATE INDEX IF NOT EXISTS idx_collisions_location 
+ON collisions (location);
+
+CREATE INDEX IF NOT EXISTS idx_collisions_temporal 
+ON collisions (year, month);</code></pre>
+
+    <h1>4. Implementation Timeline</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Phase</th>
+                <th>Duration</th>
+                <th>Tasks</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Phase 1: Foundation</strong></td>
+                <td>Days 1-2</td>
+                <td>
+                    <ul class="checklist">
+                        <li>Create service layer structure</li>
+                        <li>Implement basic probability calculation methods</li>
+                        <li>Set up unit test framework</li>
+                        <li>Database index optimization</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Phase 2: Poisson Distribution</strong></td>
+                <td>Days 3-4</td>
+                <td>
+                    <ul class="checklist">
+                        <li>Implement <code>PoissonPredictor</code> class</li>
+                        <li>Lambda calculation methods</li>
+                        <li>Probability calculation engine</li>
+                        <li>API endpoints for Poisson predictions</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Phase 3: Conditional Probability</strong></td>
+                <td>Days 5-7</td>
+                <td>
+                    <ul class="checklist">
+                        <li>Implement <code>ProbabilityCalculator</code> class</li>
+                        <li>Location parsing module</li>
+                        <li>Conditional probability formulas</li>
+                        <li>API endpoints for probability queries</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Phase 4: Integration & UI</strong></td>
+                <td>Days 8-10</td>
+                <td>
+                    <ul class="checklist">
+                        <li>Create new controller actions</li>
+                        <li>Build probability analysis views</li>
+                        <li>Implement Poisson prediction interface</li>
+                        <li>Add Chart.js visualizations</li>
+                    </ul>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Phase 5: Testing & Documentation</strong></td>
+                <td>Days 11-12</td>
+                <td>
+                    <ul class="checklist">
+                        <li>Unit testing</li>
+                        <li>Integration testing</li>
+                        <li>User documentation</li>
+                        <li>Code documentation</li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <p><strong>Total Estimated Duration: 12 days</strong></p>
+
+    <h1>5. Expected Outcomes</h1>
+
+    <h2>5.1 Functional Outcomes</h2>
+    <ol>
+        <li><strong>Probability Analysis System</strong>
+            <ul>
+                <li>Users can query crash probability for any location</li>
+                <li>Support for conditional probability queries</li>
+                <li>Intersection-specific risk analysis</li>
+            </ul>
+        </li>
+        <li><strong>Poisson Prediction System</strong>
+            <ul>
+                <li>Accurate lambda calculations based on historical data</li>
+                <li>Predictions for future time periods (configurable days)</li>
+                <li>Probability distributions for visualization</li>
+            </ul>
+        </li>
+        <li><strong>Enhanced User Interface</strong>
+            <ul>
+                <li>Interactive probability query interface</li>
+                <li>Visual probability distribution charts</li>
+                <li>Map-based probability visualization</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h2>5.2 Technical Outcomes</h2>
+    <ol>
+        <li><strong>Improved System Architecture</strong>
+            <ul>
+                <li>Separation of concerns with service layer</li>
+                <li>Reusable statistical calculation components</li>
+                <li>Scalable API design</li>
+            </ul>
+        </li>
+        <li><strong>Performance Optimizations</strong>
+            <ul>
+                <li>Spatial index utilization</li>
+                <li>Query optimization for large datasets</li>
+                <li>Caching strategies for frequent calculations</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h1>6. Risk Assessment and Mitigation</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Risk</th>
+                <th>Impact</th>
+                <th>Probability</th>
+                <th>Mitigation</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Insufficient data for accurate predictions</td>
+                <td>Medium</td>
+                <td>Low</td>
+                <td>Use available data, clearly document limitations</td>
+            </tr>
+            <tr>
+                <td>Performance issues with large datasets</td>
+                <td>Medium</td>
+                <td>Medium</td>
+                <td>Implement caching, optimize queries, use indexes</td>
+            </tr>
+            <tr>
+                <td>Location parsing accuracy</td>
+                <td>Low</td>
+                <td>Medium</td>
+                <td>Use regex patterns, manual validation, fallback options</td>
+            </tr>
+            <tr>
+                <td>Mathematical calculation errors</td>
+                <td>High</td>
+                <td>Low</td>
+                <td>Unit testing, peer review, reference implementations</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h1>7. Success Criteria</h1>
+
+    <h2>7.1 Functional Criteria</h2>
+    <ul>
+        <li>✅ System calculates location-based crash probabilities accurately</li>
+        <li>✅ Conditional probabilities work for all available data dimensions</li>
+        <li>✅ Poisson distribution predictions are mathematically correct</li>
+        <li>✅ Lambda calculations are accurate and efficient</li>
+        <li>✅ User interface is intuitive and responsive</li>
+    </ul>
+
+    <h2>7.2 Performance Criteria</h2>
+    <ul>
+        <li>✅ Probability queries complete within 2 seconds</li>
+        <li>✅ Poisson calculations complete within 1 second</li>
+        <li>✅ System handles 74,000+ records efficiently</li>
+        <li>✅ Spatial queries utilize PostGIS indexes effectively</li>
+    </ul>
+
+    <h1>8. Conclusion</h1>
+    <p>This proposal outlines a comprehensive plan to extend the existing GeoSpatial Database Implementation project with advanced statistical analysis capabilities. The proposed extensions are:</p>
+    <ol>
+        <li><strong>Feasible</strong>: Both extensions can be implemented with available data</li>
+        <li><strong>Valuable</strong>: Provide meaningful insights for traffic safety analysis</li>
+        <li><strong>Achievable</strong>: Realistic timeline and clear implementation path</li>
+        <li><strong>Educational</strong>: Demonstrate practical application of statistical methods</li>
+    </ol>
+    <p>The implementation will transform the system from a data visualization tool into a predictive analytics platform, providing both immediate value and a foundation for future enhancements.</p>
+
+    <h1>9. References</h1>
+    <ol>
+        <li>Poisson Distribution - Wikipedia: https://en.wikipedia.org/wiki/Poisson_distribution</li>
+        <li>Conditional Probability - Wikipedia: https://en.wikipedia.org/wiki/Conditional_probability</li>
+        <li>PostGIS Documentation: https://postgis.net/documentation/</li>
+        <li>ASP.NET Core Documentation: https://docs.microsoft.com/en-us/aspnet/core/</li>
+        <li>Assignment I materials (Poisson distribution examples)</li>
+    </ol>
+
+    <hr style="margin-top: 40px; border: 1px solid #ddd;">
+    <p style="text-align: center; color: #666; font-size: 0.9em; margin-top: 20px;">
+        <strong>End of Proposal</strong><br>
+        Document prepared for COMP-8071 Personal Project
+    </p>
+</body>
+</html>
+
+

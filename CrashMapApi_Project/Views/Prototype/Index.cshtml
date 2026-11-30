@@ -1,0 +1,27 @@
+@{
+    ViewData["Title"] = "COMP 8800 Prototype";
+}
+
+<div class="container mt-4">
+    <h1>COMP 8800 Prototype</h1>
+    <p class="lead">Seasonal and recency-weighted rates versus annual-average and persistence baselines.</p>
+    <p>
+        This page runs planted fixture data (not the full 74k-row map) so the evaluation design
+        can be inspected. The withdrawn comparison <code>rank(C/D)</code> vs <code>rank(C)</code>
+        is not treated as forecast skill.
+    </p>
+    <p>
+        JSON report: <a href="@Url.Action("Evaluate", "Prototype")">/Prototype/Evaluate</a>
+    </p>
+    <pre id="report" class="bg-light p-3" style="white-space: pre-wrap;"></pre>
+</div>
+
+@section Scripts {
+    <script>
+        fetch('@Url.Action("Evaluate", "Prototype")')
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById('report').textContent = JSON.stringify(data, null, 2);
+            });
+    </script>
+}

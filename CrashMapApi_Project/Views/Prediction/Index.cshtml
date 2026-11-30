@@ -1,0 +1,56 @@
+@{
+    ViewData["Title"] = "Crash Map Prediction";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Crash Map Prediction</h1>
+    <p class="lead">Statistical analysis and prediction tools for crash probability and forecasting</p>
+
+    <div class="row">
+        <div class="col-md-12 mb-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Prediction Map</h5>
+                </div>
+                <div class="card-body">
+                    <p>Visualize crash predictions on an interactive map. Filter by year, month, and crash type to see predicted crash probabilities for different locations.</p>
+                    <ul>
+                        <li>Interactive map with color-coded predictions</li>
+                        <li>Filter by Year, Month, and Crash Type</li>
+                        <li>View probability of crashes in next 7-90 days</li>
+                        <li>Based on Poisson distribution analysis</li>
+                    </ul>
+                    <a href="@Url.Action("PredictionMap", "Prediction")" class="btn btn-primary btn-lg">View Prediction Map</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">Poisson Distribution Calculator</h5>
+                </div>
+                <div class="card-body">
+                    <p>Detailed Poisson distribution calculations for specific locations.</p>
+                    <ul>
+                        <li>Calculate lambda (mean crash rate)</li>
+                        <li>Predict probability for next N days</li>
+                        <li>View probability distribution charts</li>
+                    </ul>
+                    <a href="@Url.Action("Poisson", "Prediction")" class="btn btn-secondary">Go to Calculator</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="alert alert-info mt-4">
+        <h5>Data Limitations</h5>
+        <p class="mb-0">
+            <strong>Note:</strong> The current dataset does not include time of day, day of week, or traffic volume information. 
+            Predictions are based on available data: location, month, year, and crash type.
+        </p>
+    </div>
+</div>
+

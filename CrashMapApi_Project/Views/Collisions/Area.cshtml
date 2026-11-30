@@ -1,0 +1,39 @@
+﻿@model List<CrashMapMvc.Models.Collision>
+@{
+    ViewData["Title"] = "Crash Summary in Selected Area";
+}
+
+<h2>Crash Summary</h2>
+
+<p>
+    Showing records for:
+    <strong>@ViewData["Year"]</strong> &nbsp;
+    @if (ViewData["BBox"] != null)
+    {
+        <span>(bbox: @ViewData["BBox"])</span>
+    }
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Location</th>
+            <th>Type</th>
+            <th>Month</th>
+            <th>Year</th>
+            <th>Count</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Location</td>
+                <td>@item.CrashType</td>
+                <td>@item.Month</td>
+                <td>@item.Year</td>
+                <td>@item.CrashCount</td>
+            </tr>
+        }
+    </tbody>
+</table>

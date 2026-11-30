@@ -1,0 +1,29 @@
+﻿@model IEnumerable<CrashMapMvc.Models.Collision>
+
+@{
+    ViewData["Title"] = "Data Table";
+}
+
+<h1>Crash Data Table</h1>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Location)</th>
+            <th>@Html.DisplayNameFor(model => model.Month)</th>
+            <th>@Html.DisplayNameFor(model => model.Year)</th>
+            <th>@Html.DisplayNameFor(model => model.CrashCount)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Location</td>
+                <td>@item.Month</td>
+                <td>@item.Year</td>
+                <td>@item.CrashCount</td>
+            </tr>
+        }
+    </tbody>
+</table>

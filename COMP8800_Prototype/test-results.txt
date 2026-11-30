@@ -1,0 +1,15 @@
+COMP 8800 Prototype — automated tests
+Command: dotnet test CrashForecast.sln
+Date: 30 November 2026
+
+Result: Passed 8, Failed 0, Skipped 0
+
+Tests:
+- U1_B1_uses_full_calendar_denominator_including_zero_crash_months
+- U2_B1_rank_equals_rank_of_C_when_D_is_shared_but_M1_November_differs
+- U3_M2_weights_reorder_rising_vs_declining_sites_relative_to_B1
+- U4_poisson_probabilities_are_sane
+- B2_uses_last_training_year_same_month_only
+- U5_swapped_street_order_and_spacing_map_to_one_name
+- Nearby_coordinates_snap_to_the_same_site_key
+- E1_mae_and_rmse_are_computed_for_all_four_models_on_november_holdout
