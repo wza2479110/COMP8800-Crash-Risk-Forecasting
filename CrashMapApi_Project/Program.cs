@@ -19,7 +19,7 @@ builder.Services.AddControllers()
 builder.Services.AddControllersWithViews()
     .AddJsonOptions(options =>
     {
-        options.JsonSerializerOptions.NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.Strict; // Ĭ�Ͼ����ϸ���ʽд����Ҳ��
+        options.JsonSerializerOptions.NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.Strict;
     });
 
 builder.Services.AddDbContext<CrashDbContext>(options =>
